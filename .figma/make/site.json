@@ -1,0 +1,10 @@
+{
+  "description": "A hub for Roblox club members to discover events, share updates, connect with fellow players, and stay informed about club activities.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
