@@ -34,6 +34,7 @@ export default function App() {
   const [joinOpen, setJoinOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [newsletterDone, setNewsletterDone] = useState(false);
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbyNpVfQVk-TVmFRUZI2-XTsO0hT-Z92kFesHNpxlMJxje5iTi71dYijjL7z1-sHLGTxDQ/exec";
 
 
   useEffect(() => {
@@ -175,18 +176,25 @@ export default function App() {
                           <p className="mt-3 font-semibold">you’re in! check your inbox for updates ✦</p>
                         ) : (
                           <form
-                            className="mt-3 space-y-3"
-                            onSubmit={(event) => {
-                              event.preventDefault();
-                              setNewsletterDone(true);
-                            }}
-                          >
+  className="mt-3 space-y-3"
+  onSubmit={async (event) => {
+    event.preventDefault();
+    const email = String(new FormData(event.currentTarget).get("email"));
+    await fetch(SHEET_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: new URLSearchParams({ email, source: "newsletter" }),
+    });
+    setNewsletterDone(true);
+  }}
+>
                             <p className="text-sm font-semibold">
                               event dates and details delivered straight to your inbox.
                             </p>
                             <input
                               required
                               type="email"
+                              name="email"
                               className="y2k-input"
                               placeholder="you@psu.edu"
                               aria-label="Email address"
